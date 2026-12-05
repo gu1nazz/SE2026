@@ -71,3 +71,5 @@ The `deploy/` folder in the project root contains a ready-to-upload copy of the 
 - All six pages exist, are reachable from the header, and are fully responsive.
 - Contact form validates name, email and message; after validation it opens the visitor's email app via a `mailto:` link to the owner's address with subject and body prefilled. Errors and placeholders are translated.
 - No lorem ipsum, no invented facts, no secrets in code, no unused packages.
+
+AI tools used: Bolt.new (generation), Claude (code review and fixes)
