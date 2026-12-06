@@ -1,0 +1,15 @@
+sequenceDiagram
+    actor V as Visitor
+    participant H as Header (language switcher)
+    participant C as I18nProvider (I18nContext)
+    participant D as Dictionaries (kk/ru/en JSON)
+    participant P as Current page
+    participant S as localStorage
+    V->>H: click "RU"
+    H->>C: setLang("ru")
+    C->>D: select dictionary "ru"
+    C->>P: provide t (translations) via context
+    P-->>V: page re-renders in Russian (same route)
+    C->>C: set document.documentElement.lang = "ru"
+    C->>C: update document.title and meta description
+    C->>S: save "portfolio-lang" = "ru"

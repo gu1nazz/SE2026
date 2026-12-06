@@ -1,0 +1,25 @@
+flowchart LR
+    subgraph Browser
+      MAIN[main.tsx] --> APP[App.tsx<br/>hash router]
+      APP --> I18N[I18nProvider<br/>I18nContext.tsx]
+      APP --> HDR[Header.tsx<br/>nav, mobile menu, language switcher]
+      APP --> FTR[Footer.tsx]
+      APP --> PAGES
+      subgraph PAGES[Pages]
+        HP[HomePage]
+        EP[EducationPage]
+        SP[SubjectsPage]
+        AP[AchievementsPage]
+        PP[PlansPage]
+        CP[ContactPage<br/>validation + mailto]
+      end
+      PAGES --> PH[PageHeader.tsx]
+      PAGES --> RV[Reveal.tsx<br/>scroll animation]
+      I18N --> KK[kk.json]
+      I18N --> RU[ru.json]
+      I18N --> EN[en.json]
+      HDR --> I18N
+      PAGES --> I18N
+      I18N -. saves choice .-> LS[(localStorage)]
+    end
+    HOST[InfinityFree static hosting<br/>htdocs: index.html + assets/] --> Browser
