@@ -146,6 +146,7 @@ export function ContactPage() {
                   name="name"
                   type="text"
                   autoComplete="name"
+                  maxLength={100}
                   value={values.name}
                   onChange={handleChange}
                   placeholder={t.contact.formNamePlaceholder}
@@ -168,6 +169,7 @@ export function ContactPage() {
                   id="contact-email"
                   name="email"
                   type="email"
+                  maxLength={254}
                   autoComplete="email"
                   value={values.email}
                   onChange={handleChange}
@@ -188,6 +190,7 @@ export function ContactPage() {
                   {t.contact.formMessage}
                 </label>
                 <textarea
+                  maxLength={2000}
                   id="contact-message"
                   name="message"
                   rows={5}
