@@ -70,6 +70,16 @@ export function Header({ current }: { current: RouteKey }) {
     <header className="sticky top-0 z-40 border-b border-slate-200/70 bg-white/80 shadow-sm shadow-slate-900/[0.03] backdrop-blur-md">
       <a
         href="#main"
+        onClick={(event) => {
+          // Hash routing: a plain #main link would change the route, so move focus manually.
+          event.preventDefault();
+          const main = document.getElementById('main');
+          if (main) {
+            main.setAttribute('tabindex', '-1');
+            main.focus();
+            main.scrollIntoView();
+          }
+        }}
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-primary-700 focus:px-4 focus:py-2 focus:text-white"
       >
         {t.header.skipToContent}
